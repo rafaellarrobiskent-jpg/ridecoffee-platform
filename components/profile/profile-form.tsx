@@ -1,0 +1,75 @@
+"use client";
+
+import { useActionState } from "react";
+import { updateProfileAction, type ProfileActionState } from "@/lib/actions/profile";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+
+const INITIAL_STATE: ProfileActionState = {};
+
+export function ProfileForm({
+  fullName,
+  email,
+}: {
+  fullName: string;
+  email: string;
+}) {
+  const [state, action, pending] = useActionState(
+    updateProfileAction,
+    INITIAL_STATE
+  );
+
+  return (
+    <form action={action} className="space-y-4">
+      <div className="space-y-1.5">
+        <label htmlFor="email" className="text-xs font-semibold text-foreground">
+          Email address
+        </label>
+        <Input id="email" type="email" value={email} disabled />
+      </div>
+
+      <div className="space-y-1.5">
+        <label htmlFor="fullName" className="text-xs font-semibold text-foreground">
+          Display name
+        </label>
+        <Input
+          id="fullName"
+          name="fullName"
+          type="text"
+          required
+          defaultValue={fullName}
+          placeholder="Your name"
+        />
+      </div>
+
+      <div className="space-y-1.5">
+        <label htmlFor="avatar" className="text-xs font-semibold text-foreground">
+          Profile avatar image (optional, max 5 MB)
+        </label>
+        <input
+          id="avatar"
+          name="avatar"
+          type="file"
+          accept="image/jpeg,image/png,image/webp,image/avif"
+          className="block w-full text-xs text-muted file:mr-3 file:rounded-xl file:border-0 file:bg-accent-soft file:px-3.5 file:py-2 file:text-xs file:font-semibold file:text-accent hover:file:bg-accent-soft/80"
+        />
+      </div>
+
+      {state.error ? (
+        <p className="rounded-xl border border-danger/25 bg-danger-soft px-3.5 py-2 text-xs text-danger">
+          {state.error}
+        </p>
+      ) : null}
+
+      {state.success ? (
+        <p className="rounded-xl border border-matcha/30 bg-matcha-soft px-3.5 py-2 text-xs text-matcha">
+          {state.success}
+        </p>
+      ) : null}
+
+      <Button type="submit" disabled={pending}>
+        {pending ? "Saving..." : "Save Profile"}
+      </Button>
+    </form>
+  );
+}
