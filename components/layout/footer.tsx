@@ -32,6 +32,12 @@ export function Footer() {
           <Link href="/business" className="hover:text-foreground transition-colors">
             For Coffee Shops
           </Link>
+          <Link href="/privacy" className="hover:text-foreground transition-colors">
+            Privacy
+          </Link>
+          <Link href="/terms" className="hover:text-foreground transition-colors">
+            Terms
+          </Link>
         </nav>
       </div>
     </footer>
