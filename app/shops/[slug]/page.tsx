@@ -59,7 +59,7 @@ async function ShopStorefrontContent({
   ] = await Promise.all([
     supabase
       .from("products")
-      .select("*, category:product_categories(id, name, slug)")
+      .select("*, category:product_categories(id, name, slug, menu_group, sort_order)")
       .eq("business_id", business.id)
       .eq("is_archived", false)
       .order("is_featured", { ascending: false })
@@ -109,8 +109,35 @@ async function ShopStorefrontContent({
     (participations ?? []).map((p) => [p.event_id, p])
   );
 
+  type GroupedCategory = {
+    id: string;
+    name: string;
+    slug: string;
+    menuGroup: "drinks" | "food";
+    sortOrder: number;
+    items: StorefrontProduct[];
+  };
+
+  const categoryMetaMap = new Map<string, Omit<GroupedCategory, "items">>();
+
   const products: StorefrontProduct[] = (rawProducts ?? []).map((prod) => {
     const cat = Array.isArray(prod.category) ? prod.category[0] : prod.category;
+    const catId = cat?.id ?? "uncategorized";
+    const catName = cat?.name ?? "Menu";
+    const catSlug = cat?.slug ?? "menu";
+    const menuGroup = cat?.menu_group === "food" ? "food" : "drinks";
+    const sortOrder = typeof cat?.sort_order === "number" ? cat.sort_order : 999;
+
+    if (!categoryMetaMap.has(catId)) {
+      categoryMetaMap.set(catId, {
+        id: catId,
+        name: catName,
+        slug: catSlug,
+        menuGroup,
+        sortOrder,
+      });
+    }
+
     const prodSizes = (sizes ?? []).filter((s) => s.product_id === prod.id);
     const linkedAddonIds = (addonLinks ?? [])
       .filter((l) => l.product_id === prod.id)
@@ -129,8 +156,8 @@ async function ShopStorefrontContent({
       is_available: prod.is_available,
       is_featured: prod.is_featured,
       allow_customization: prod.allow_customization,
-      categoryName: cat?.name ?? "Coffee",
-      categorySlug: cat?.slug ?? "coffee",
+      categoryName: catName,
+      categorySlug: catSlug,
       sizes: prodSizes,
       addons: prodAddons,
       allowSugarLevel: rule?.allow_sugar_level ?? true,
@@ -143,6 +170,21 @@ async function ShopStorefrontContent({
         : [],
     };
   });
+
+  const groupedCategories: GroupedCategory[] = Array.from(categoryMetaMap.values())
+    .map((meta) => ({
+      ...meta,
+      items: products.filter((p) => p.categorySlug === meta.slug),
+    }))
+    .sort((a, b) => {
+      if (a.menuGroup !== b.menuGroup) {
+        return a.menuGroup === "drinks" ? -1 : 1;
+      }
+      if (a.sortOrder !== b.sortOrder) {
+        return a.sortOrder - b.sortOrder;
+      }
+      return a.name.localeCompare(b.name);
+    });
 
   const hours = (business.operating_hours ?? {}) as Record<
     string,
@@ -333,7 +375,7 @@ async function ShopStorefrontContent({
               Pickup Menu
             </p>
             <h2 className="font-display text-2xl font-bold text-foreground">
-              Drinks &amp; Specialties
+              Drinks &amp; Food Menu
             </h2>
           </div>
           {identity ? (
@@ -349,20 +391,41 @@ async function ShopStorefrontContent({
         {products.length === 0 ? (
           <EmptyState
             icon={<Coffee className="h-6 w-6" />}
-            title="No drinks listed yet"
+            title="No menu items listed yet"
             description="This coffee shop is setting up its menu. Check back soon!"
           />
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {products.map((product) => (
-              <StorefrontProductCard
-                key={product.id}
-                product={product}
-                shopName={business.name}
-                shopSlug={business.slug}
-                shopAcceptsOrders={shopAcceptsOrders}
-                isAuthenticated={Boolean(identity)}
-              />
+          <div className="space-y-10">
+            {groupedCategories.map((group) => (
+              <div key={group.id} className="space-y-4">
+                <div className="flex items-center justify-between border-b border-border-warm pb-2">
+                  <div className="flex items-center gap-2.5">
+                    <h3 className="font-display text-xl font-bold text-foreground">
+                      {group.name}
+                    </h3>
+                    <span className="rounded-full border border-border-warm bg-surface-muted px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wider text-muted">
+                      {group.menuGroup === "food" ? "Food" : "Drinks"}
+                    </span>
+                  </div>
+                  <span className="text-xs text-muted">
+                    {group.items.length}{" "}
+                    {group.items.length === 1 ? "item" : "items"}
+                  </span>
+                </div>
+
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  {group.items.map((product) => (
+                    <StorefrontProductCard
+                      key={product.id}
+                      product={product}
+                      shopName={business.name}
+                      shopSlug={business.slug}
+                      shopAcceptsOrders={shopAcceptsOrders}
+                      isAuthenticated={Boolean(identity)}
+                    />
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         )}

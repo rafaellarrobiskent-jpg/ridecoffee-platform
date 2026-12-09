@@ -20,13 +20,14 @@ async function ProductsPageContent({
   const [
     { data: categories },
     { data: rawProducts },
+    { data: categoryUsageRows },
     { data: sizes },
     { data: addons },
     { data: links },
   ] = await Promise.all([
     supabase
       .from("product_categories")
-      .select("id, name, is_system")
+      .select("id, name, is_system, menu_group")
       .or(`business_id.is.null,business_id.eq.${businessId}`)
       .order("sort_order", { ascending: true })
       .order("name", { ascending: true }),
@@ -36,6 +37,10 @@ async function ProductsPageContent({
       .eq("business_id", businessId)
       .eq("is_archived", false)
       .order("created_at", { ascending: false }),
+    supabase
+      .from("products")
+      .select("category_id")
+      .eq("business_id", businessId),
     supabase
       .from("product_sizes")
       .select("id, product_id, name, price_delta_cents")
@@ -52,6 +57,22 @@ async function ProductsPageContent({
       .eq("business_id", businessId),
   ]);
 
+  const usageCountByCategory = new Map<string, number>();
+  for (const row of categoryUsageRows ?? []) {
+    usageCountByCategory.set(
+      row.category_id,
+      (usageCountByCategory.get(row.category_id) ?? 0) + 1
+    );
+  }
+
+  const categoryOptions: CategoryOption[] = (categories ?? []).map((c) => ({
+    id: c.id,
+    name: c.name,
+    is_system: c.is_system,
+    menu_group: c.menu_group === "food" ? "food" : "drinks",
+    productCount: usageCountByCategory.get(c.id) ?? 0,
+  }));
+
   const products: ManagedProduct[] = (rawProducts ?? []).map((p) => {
     const cat = Array.isArray(p.category) ? p.category[0] : p.category;
     return {
@@ -59,7 +80,7 @@ async function ProductsPageContent({
       name: p.name,
       price_cents: p.price_cents,
       category_id: p.category_id,
-      categoryName: cat?.name ?? "Coffee",
+      categoryName: cat?.name ?? "Uncategorized",
       image_url: p.image_url,
       is_available: p.is_available,
       is_featured: p.is_featured,
@@ -79,14 +100,14 @@ async function ProductsPageContent({
           Product &amp; Menu Management
         </h1>
         <p className="text-sm text-muted">
-          Add drinks, manage categories, configure sizes &amp; add-ons, and set
-          availability.
+          Add drinks and food items, manage categories, configure sizes &amp; add-ons,
+          and set availability.
         </p>
       </div>
 
       <ProductsManager
         businessId={businessId}
-        categories={(categories ?? []) as CategoryOption[]}
+        categories={categoryOptions}
         products={products}
         addons={(addons ?? []) as AddonOption[]}
       />

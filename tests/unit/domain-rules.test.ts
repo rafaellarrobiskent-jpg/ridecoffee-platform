@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   ALLOWED_ORDER_TRANSITIONS,
+  DRINK_CATEGORIES,
+  FOOD_CATEGORIES,
   GENERAL_CATEGORIES,
   ROLE_DEFAULT_PERMISSIONS,
   STARTER_BORDER_NAME,
@@ -23,13 +25,23 @@ describe("Role permissions, order transitions, and border rules", () => {
     expect(ROLE_DEFAULT_PERMISSIONS.staff.can_confirm_payments).toBe(false);
   });
 
-  it("supports the 5 required coffee product categories", () => {
-    expect(GENERAL_CATEGORIES).toEqual([
+  it("supports all 9 default drinks and food product categories", () => {
+    expect(DRINK_CATEGORIES).toEqual([
       "Hot Coffee",
       "Iced Coffee",
       "Matcha",
       "Non-Coffee",
       "Frappe",
+    ]);
+    expect(FOOD_CATEGORIES).toEqual([
+      "Pastries & Bakery",
+      "Sandwiches",
+      "Snacks",
+      "Cakes & Desserts",
+    ]);
+    expect(GENERAL_CATEGORIES).toEqual([
+      ...DRINK_CATEGORIES,
+      ...FOOD_CATEGORIES,
     ]);
   });
 

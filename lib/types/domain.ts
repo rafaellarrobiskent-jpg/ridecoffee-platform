@@ -78,12 +78,26 @@ export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
   cancelled: "Cancelled",
 };
 
-export const GENERAL_CATEGORIES = [
+export type CategoryGroup = "drinks" | "food";
+
+export const DRINK_CATEGORIES = [
   "Hot Coffee",
   "Iced Coffee",
   "Matcha",
   "Non-Coffee",
   "Frappe",
+] as const;
+
+export const FOOD_CATEGORIES = [
+  "Pastries & Bakery",
+  "Sandwiches",
+  "Snacks",
+  "Cakes & Desserts",
+] as const;
+
+export const GENERAL_CATEGORIES = [
+  ...DRINK_CATEGORIES,
+  ...FOOD_CATEGORIES,
 ] as const;
 
 export const SUGAR_LEVEL_OPTIONS = ["0%", "25%", "50%", "75%", "100%"] as const;

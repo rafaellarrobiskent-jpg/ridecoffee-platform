@@ -48,6 +48,18 @@ export async function saveProductAction(
   const allowCustomization = formData.get("allowCustomization") === "on";
 
   const supabase = await createClient();
+
+  const { data: validCategory } = await supabase
+    .from("product_categories")
+    .select("id")
+    .eq("id", parsed.data.categoryId)
+    .or(`business_id.is.null,business_id.eq.${businessId}`)
+    .maybeSingle();
+
+  if (!validCategory) {
+    return { error: "Selected category does not belong to this business." };
+  }
+
   let imageUrl: string | undefined;
 
   const imageFile = formData.get("image");
@@ -152,28 +164,154 @@ export async function archiveOrDeleteProductAction(
   return { ok: true };
 }
 
+const categorySchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, "Category name must be 2-60 characters.")
+    .max(60, "Category name must be 2-60 characters."),
+  menuGroup: z.enum(["drinks", "food"]).default("drinks"),
+});
+
 export async function createCustomCategoryAction(
   businessId: string,
   _prevState: CatalogFormState,
   formData: FormData
 ): Promise<CatalogFormState> {
-  await requireBusinessAccess(businessId, "can_manage_products");
-  const name = String(formData.get("name") ?? "").trim();
-  if (name.length < 2 || name.length > 60) {
-    return { error: "Category name must be 2-60 characters." };
+  const access = await requireBusinessAccess(businessId, "can_manage_products");
+  const parsed = categorySchema.safeParse({
+    name: formData.get("name"),
+    menuGroup: formData.get("menuGroup") || "drinks",
+  });
+
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Invalid category." };
+  }
+
+  const { name, menuGroup } = parsed.data;
+  const slug = slugify(name);
+  if (!slug) {
+    return { error: "Category name must include letters or numbers." };
   }
 
   const supabase = await createClient();
   const { error } = await supabase.from("product_categories").insert({
     business_id: businessId,
     name,
-    slug: slugify(name),
+    slug,
     is_system: false,
+    menu_group: menuGroup,
+    sort_order: menuGroup === "drinks" ? 50 : 100,
   });
 
-  if (error) return { error: error.message };
+  if (error) {
+    if (error.code === "23505") {
+      return { error: `A category named "${name}" already exists for this shop.` };
+    }
+    return { error: error.message };
+  }
+
   revalidatePath(`/business/${businessId}/products`);
-  return { success: `Category "${name}" added.` };
+  revalidatePath(`/shops/${access.business.slug}`);
+  return { success: `Category "${name}" added under ${menuGroup === "food" ? "Food" : "Drinks"}.` };
+}
+
+export async function renameCustomCategoryAction(
+  businessId: string,
+  categoryId: string,
+  name: string,
+  menuGroup: "drinks" | "food"
+): Promise<CatalogFormState> {
+  const access = await requireBusinessAccess(businessId, "can_manage_products");
+  const parsed = categorySchema.safeParse({ name, menuGroup });
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Invalid category name." };
+  }
+
+  const slug = slugify(parsed.data.name);
+  if (!slug) {
+    return { error: "Category name must include letters or numbers." };
+  }
+
+  const supabase = await createClient();
+  const { data: existing } = await supabase
+    .from("product_categories")
+    .select("id, is_system, business_id")
+    .eq("id", categoryId)
+    .eq("business_id", businessId)
+    .maybeSingle();
+
+  if (!existing || existing.is_system) {
+    return { error: "Only custom categories belonging to this business can be renamed." };
+  }
+
+  const { error } = await supabase
+    .from("product_categories")
+    .update({
+      name: parsed.data.name,
+      slug,
+      menu_group: parsed.data.menuGroup,
+    })
+    .eq("id", categoryId)
+    .eq("business_id", businessId)
+    .eq("is_system", false);
+
+  if (error) {
+    if (error.code === "23505") {
+      return {
+        error: `A category named "${parsed.data.name}" already exists for this shop.`,
+      };
+    }
+    return { error: error.message };
+  }
+
+  revalidatePath(`/business/${businessId}/products`);
+  revalidatePath(`/shops/${access.business.slug}`);
+  return { success: `Category renamed to "${parsed.data.name}".` };
+}
+
+export async function deleteCustomCategoryAction(
+  businessId: string,
+  categoryId: string
+): Promise<CatalogFormState> {
+  const access = await requireBusinessAccess(businessId, "can_manage_products");
+  const supabase = await createClient();
+
+  const { data: existing } = await supabase
+    .from("product_categories")
+    .select("id, name, is_system, business_id")
+    .eq("id", categoryId)
+    .eq("business_id", businessId)
+    .maybeSingle();
+
+  if (!existing || existing.is_system) {
+    return { error: "System categories cannot be deleted." };
+  }
+
+  const { count } = await supabase
+    .from("products")
+    .select("id", { count: "exact", head: true })
+    .eq("business_id", businessId)
+    .eq("category_id", categoryId);
+
+  if ((count ?? 0) > 0) {
+    return {
+      error: `Cannot delete "${existing.name}" because ${count} product(s) are assigned to it. Reassign those products first.`,
+    };
+  }
+
+  const { error } = await supabase
+    .from("product_categories")
+    .delete()
+    .eq("id", categoryId)
+    .eq("business_id", businessId)
+    .eq("is_system", false);
+
+  if (error) return { error: error.message };
+
+  revalidatePath(`/business/${businessId}/products`);
+  revalidatePath(`/shops/${access.business.slug}`);
+  return { success: `Category "${existing.name}" deleted.` };
 }
 
 export async function addProductSizeAction(
