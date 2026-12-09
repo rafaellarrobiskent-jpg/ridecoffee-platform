@@ -323,16 +323,16 @@ export default function HomePage(props: {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/register"
+                href="/register/customer"
                 className="inline-flex h-11 items-center rounded-xl border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white hover:bg-white/15 transition-colors"
               >
-                Create Account
+                Sign up as Customer
               </Link>
               <Link
-                href="/business"
+                href="/register/owner"
                 className="inline-flex h-11 items-center rounded-xl px-4 text-sm font-medium text-[#F7EADF] hover:bg-white/10 transition-colors"
               >
-                Launch Your Cafe
+                Sign up as Business Owner
               </Link>
             </div>
           </div>

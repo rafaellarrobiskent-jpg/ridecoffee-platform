@@ -1,19 +1,87 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
+import { Coffee, Store } from "lucide-react";
 import { registerAction, type AuthFormState } from "@/lib/actions/auth";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { GoogleSignInButton } from "@/components/auth/google-signin-button";
 
+export type SignupRoleOption = "customer" | "owner";
+
 const INITIAL_STATE: AuthFormState = {};
 
-export function RegisterForm({ nextPath }: { nextPath: string }) {
+export function RegisterForm({
+  nextPath,
+  initialRole = "customer",
+  lockedRole,
+}: {
+  nextPath?: string;
+  initialRole?: SignupRoleOption;
+  lockedRole?: SignupRoleOption;
+}) {
+  const [selectedRole, setSelectedRole] = useState<SignupRoleOption>(
+    lockedRole ?? initialRole
+  );
+  const role = lockedRole ?? selectedRole;
   const [state, action, pending] = useActionState(registerAction, INITIAL_STATE);
+
+  const effectiveNext =
+    nextPath && nextPath !== "/"
+      ? nextPath
+      : role === "owner"
+        ? "/business"
+        : "/shops";
 
   return (
     <div className="space-y-6">
-      <GoogleSignInButton nextPath={nextPath} />
+      {!lockedRole ? (
+        <div className="grid grid-cols-2 gap-2 rounded-2xl border border-border-warm bg-surface-muted/60 p-1.5">
+          <button
+            type="button"
+            onClick={() => setSelectedRole("customer")}
+            className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold transition-all cursor-pointer sm:text-sm ${
+              role === "customer"
+                ? "bg-surface text-foreground shadow-sm ring-1 ring-border-warm"
+                : "text-muted hover:text-foreground"
+            }`}
+          >
+            <Coffee className="h-4 w-4 text-accent" />
+            Customer
+          </button>
+          <button
+            type="button"
+            onClick={() => setSelectedRole("owner")}
+            className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold transition-all cursor-pointer sm:text-sm ${
+              role === "owner"
+                ? "bg-surface text-foreground shadow-sm ring-1 ring-border-warm"
+                : "text-muted hover:text-foreground"
+            }`}
+          >
+            <Store className="h-4 w-4 text-matcha" />
+            Business Owner
+          </button>
+        </div>
+      ) : null}
+
+      <div className="rounded-xl border border-border-warm/80 bg-background px-3.5 py-2.5 text-xs leading-relaxed text-muted">
+        {role === "owner" ? (
+          <span>
+            <strong className="text-foreground">Business Owner sign up:</strong> After
+            signing in, you will go straight to{" "}
+            <strong className="text-foreground">Business Hub</strong> to create your
+            coffee shop storefront, menu, and staff.
+          </span>
+        ) : (
+          <span>
+            <strong className="text-foreground">Customer sign up:</strong> Browse
+            coffee shops, customize pickup drinks, earn event rewards, and receive the
+            RideCoffee Starter Border.
+          </span>
+        )}
+      </div>
+
+      <GoogleSignInButton nextPath={effectiveNext} />
 
       <div className="relative flex items-center py-1">
         <div className="grow border-t border-border-warm" />
@@ -24,7 +92,7 @@ export function RegisterForm({ nextPath }: { nextPath: string }) {
       </div>
 
       <form action={action} className="space-y-4">
-        <input type="hidden" name="next" value={nextPath} />
+        <input type="hidden" name="next" value={effectiveNext} />
 
         <div className="space-y-1.5">
           <label htmlFor="fullName" className="text-xs font-semibold text-foreground">
@@ -100,7 +168,11 @@ export function RegisterForm({ nextPath }: { nextPath: string }) {
         ) : null}
 
         <Button type="submit" disabled={pending} className="w-full" size="lg">
-          {pending ? "Creating account..." : "Create RideCoffee Account"}
+          {pending
+            ? "Creating account..."
+            : role === "owner"
+              ? "Sign up as Business Owner"
+              : "Sign up as Customer"}
         </Button>
       </form>
     </div>

@@ -30,19 +30,24 @@ async function LoginCard({
 
         <LoginForm nextPath={nextPath} />
 
-        <p className="text-center text-xs text-muted">
-          New to RideCoffee?{" "}
-          <Link
-            href={
-              nextPath !== "/"
-                ? `/register?next=${encodeURIComponent(nextPath)}`
-                : "/register"
-            }
-            className="font-semibold text-accent hover:underline"
-          >
-            Create an account
-          </Link>
-        </p>
+        <div className="space-y-1.5 text-center text-xs text-muted">
+          <p>New to RideCoffee?</p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/register/customer"
+              className="font-semibold text-accent hover:underline"
+            >
+              Sign up as Customer
+            </Link>
+            <span aria-hidden="true">•</span>
+            <Link
+              href="/register/owner"
+              className="font-semibold text-matcha hover:underline"
+            >
+              Sign up as Business Owner
+            </Link>
+          </div>
+        </div>
       </CardContent>
     </Card>
   );
