@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf6f0;
+  --foreground: #1f1510;
+  --surface: #ffffff;
+  --surface-muted: #f3ece2;
+  --border-warm: #e6dace;
+  --muted: #6e5b4f;
+  --accent: #b56530;
+  --accent-hover: #9a5121;
+  --accent-soft: #f7eadf;
+  --matcha: #457255;
+  --matcha-soft: #e6f0e9;
+  --danger: #b9382c;
+  --danger-soft: #fbeae8;
+  --warning: #b7791f;
+  --warning-soft: #fdf3e1;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border-warm: var(--border-warm);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-matcha: var(--matcha);
+  --color-matcha-soft: var(--matcha-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Coffee-inspired Profile Borders */
+.rc-border-starter {
+  background: conic-gradient(
+    from 135deg,
+    #3b2316,
+    #b56530,
+    #e8b878,
+    #7a4424,
+    #d49b57,
+    #3b2316
+  );
+  box-shadow: 0 4px 14px -2px rgba(181, 101, 48, 0.35);
+}
+
+.rc-border-matcha {
+  background: conic-gradient(
+    from 45deg,
+    #294936,
+    #457255,
+    #9ec4a9,
+    #457255,
+    #294936
+  );
+  box-shadow: 0 4px 14px -2px rgba(69, 114, 85, 0.35);
+}
+
+.rc-border-gold {
+  background: conic-gradient(
+    from 0deg,
+    #7b5116,
+    #d49b39,
+    #fbe6b2,
+    #c78826,
+    #7b5116
+  );
+  box-shadow: 0 4px 16px -2px rgba(212, 155, 57, 0.45);
+}
+
+.rc-border-obsidian {
+  background: conic-gradient(
+    from 90deg,
+    #140d09,
+    #523828,
+    #c78f5c,
+    #312017,
+    #140d09
+  );
+  box-shadow: 0 4px 14px -2px rgba(31, 21, 16, 0.38);
+}
