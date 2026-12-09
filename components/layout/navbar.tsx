@@ -9,18 +9,18 @@ import { MobileNavMenu } from "@/components/layout/mobile-nav-menu";
 async function NavAuthSection() {
   if (!isSupabaseConfigured()) {
     return (
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1.5 sm:gap-2">
         <Link
           href="/login"
-          className="rounded-xl px-3.5 py-2 text-sm font-medium text-muted hover:bg-surface-muted hover:text-foreground transition-colors"
+          className="whitespace-nowrap rounded-xl px-2.5 py-2 text-xs font-medium text-muted hover:bg-surface-muted hover:text-foreground transition-colors sm:px-3.5 sm:text-sm"
         >
           Sign in
         </Link>
         <Link
           href="/register"
-          className="rounded-xl bg-accent px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-accent-hover transition-colors"
+          className="whitespace-nowrap rounded-xl bg-accent px-3 py-2 text-xs font-medium text-white shadow-sm hover:bg-accent-hover transition-colors sm:px-4 sm:text-sm"
         >
-          Join RideCoffee
+          Join <span className="hidden sm:inline">RideCoffee</span>
         </Link>
       </div>
     );
@@ -32,18 +32,18 @@ async function NavAuthSection() {
 
   if (!userId) {
     return (
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1.5 sm:gap-2">
         <Link
           href="/login"
-          className="rounded-xl px-3.5 py-2 text-sm font-medium text-muted hover:bg-surface-muted hover:text-foreground transition-colors"
+          className="whitespace-nowrap rounded-xl px-2.5 py-2 text-xs font-medium text-muted hover:bg-surface-muted hover:text-foreground transition-colors sm:px-3.5 sm:text-sm"
         >
           Sign in
         </Link>
         <Link
           href="/register"
-          className="rounded-xl bg-accent px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-accent-hover transition-colors"
+          className="whitespace-nowrap rounded-xl bg-accent px-3 py-2 text-xs font-medium text-white shadow-sm hover:bg-accent-hover transition-colors sm:px-4 sm:text-sm"
         >
-          Join RideCoffee
+          Join <span className="hidden sm:inline">RideCoffee</span>
         </Link>
       </div>
     );
@@ -119,18 +119,18 @@ async function NavAuthSection() {
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border-warm/80 bg-background/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-6">
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-foreground text-background shadow-sm transition-transform group-hover:scale-105">
+    <header className="sticky top-0 z-40 border-b border-border-warm/80 bg-background">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:px-8">
+        <div className="flex min-w-0 items-center gap-6">
+          <Link href="/" className="flex min-w-0 items-center gap-2.5 group">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-foreground text-background shadow-sm transition-transform group-hover:scale-105 sm:h-10 sm:w-10">
               <Coffee className="h-5 w-5 text-accent-soft" />
             </span>
-            <div className="leading-tight">
-              <span className="font-display text-lg font-bold tracking-tight text-foreground">
+            <div className="min-w-0 leading-tight">
+              <span className="font-display text-base font-bold tracking-tight text-foreground sm:text-lg">
                 RideCoffee
               </span>
-              <span className="block text-[10px] font-medium uppercase tracking-widest text-muted">
+              <span className="hidden sm:block text-[10px] font-medium uppercase tracking-widest text-muted">
                 Pickup Marketplace
               </span>
             </div>
@@ -161,7 +161,7 @@ export function Navbar() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <Suspense
             fallback={
               <div className="h-10 w-28 animate-pulse rounded-xl bg-surface-muted" />

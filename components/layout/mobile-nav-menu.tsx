@@ -20,7 +20,7 @@ export function MobileNavMenu() {
       </button>
 
       {open ? (
-        <div className="fixed inset-x-0 top-16 z-50 border-b border-border-warm bg-background/95 px-4 py-4 shadow-lg backdrop-blur-md">
+        <div className="fixed inset-x-0 top-16 z-50 border-b border-border-warm bg-surface px-4 py-4 shadow-xl">
           <nav className="mx-auto flex max-w-7xl flex-col gap-1 text-sm font-medium">
             <Link
               href="/shops"
