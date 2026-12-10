@@ -10,9 +10,11 @@ const INITIAL_STATE: ProfileActionState = {};
 export function ProfileForm({
   fullName,
   email,
+  location,
 }: {
   fullName: string;
   email: string;
+  location: string;
 }) {
   const [state, action, pending] = useActionState(
     updateProfileAction,
@@ -40,6 +42,24 @@ export function ProfileForm({
           defaultValue={fullName}
           placeholder="Your name"
         />
+      </div>
+
+      <div className="space-y-1.5">
+        <label htmlFor="location" className="text-xs font-semibold text-foreground">
+          Location (City / Barangay / Area)
+        </label>
+        <Input
+          id="location"
+          name="location"
+          type="text"
+          maxLength={150}
+          defaultValue={location}
+          placeholder="e.g., Cebu City, Lahug"
+        />
+        <p className="text-[11px] text-muted">
+          Shown to coffee shops when you place a pickup order so they know what area you
+          are from.
+        </p>
       </div>
 
       <div className="space-y-1.5">

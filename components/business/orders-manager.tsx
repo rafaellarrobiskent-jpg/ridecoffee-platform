@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Banknote, CheckCircle2, XCircle } from "lucide-react";
+import { Banknote, CheckCircle2, MapPin, XCircle } from "lucide-react";
 import {
   confirmCashPaymentAction,
   transitionOrderStatusAction,
@@ -33,6 +33,7 @@ export type BusinessOrderRow = {
   customer_note: string;
   created_at: string;
   customerName: string;
+  customerLocation: string;
   items: BusinessOrderItem[];
 };
 
@@ -109,6 +110,13 @@ export function OrdersManager({
                 <p className="text-xs text-muted">
                   Customer: <strong className="text-foreground">{order.customerName}</strong>{" "}
                   • {new Date(order.created_at).toLocaleString()}
+                </p>
+                <p className="inline-flex items-center gap-1 text-xs text-muted">
+                  <MapPin className="h-3.5 w-3.5 text-accent" />
+                  Location:{" "}
+                  <strong className="text-foreground">
+                    {order.customerLocation || "Not provided"}
+                  </strong>
                 </p>
               </div>
 

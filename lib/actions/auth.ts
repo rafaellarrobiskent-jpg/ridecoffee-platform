@@ -27,6 +27,12 @@ const registerSchema = z
       .min(2, "Please enter your name (at least 2 characters).")
       .max(100),
     email: z.string().trim().email("Please enter a valid email address."),
+    location: z
+      .string()
+      .trim()
+      .max(150, "Location must be 150 characters or fewer.")
+      .optional()
+      .default(""),
     password: z
       .string()
       .min(8, "Password must be at least 8 characters.")
@@ -109,6 +115,7 @@ export async function registerAction(
   const parsed = registerSchema.safeParse({
     fullName: formData.get("fullName"),
     email: formData.get("email"),
+    location: formData.get("location") ?? "",
     password: formData.get("password"),
     confirmPassword: formData.get("confirmPassword"),
     next: formData.get("next") ?? undefined,
@@ -130,6 +137,7 @@ export async function registerAction(
       emailRedirectTo,
       data: {
         full_name: parsed.data.fullName,
+        location: parsed.data.location,
       },
     },
   });

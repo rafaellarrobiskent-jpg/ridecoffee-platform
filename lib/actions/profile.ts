@@ -17,6 +17,12 @@ const profileSchema = z.object({
     .trim()
     .min(2, "Display name must be at least 2 characters.")
     .max(100),
+  location: z
+    .string()
+    .trim()
+    .max(150, "Location must be 150 characters or fewer.")
+    .optional()
+    .default(""),
 });
 
 export async function updateProfileAction(
@@ -25,6 +31,7 @@ export async function updateProfileAction(
 ): Promise<ProfileActionState> {
   const parsed = profileSchema.safeParse({
     fullName: formData.get("fullName"),
+    location: formData.get("location") ?? "",
   });
 
   if (!parsed.success) {
@@ -61,8 +68,13 @@ export async function updateProfileAction(
     avatarUrl = publicUrlData.publicUrl;
   }
 
-  const updatePayload: { full_name: string; avatar_url?: string } = {
+  const updatePayload: {
+    full_name: string;
+    location: string;
+    avatar_url?: string;
+  } = {
     full_name: parsed.data.fullName,
+    location: parsed.data.location,
   };
   if (avatarUrl) updatePayload.avatar_url = avatarUrl;
 

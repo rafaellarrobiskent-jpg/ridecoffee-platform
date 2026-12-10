@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { ArrowRight, ShoppingBag } from "lucide-react";
+import { ArrowRight, MapPin, ShoppingBag } from "lucide-react";
 import { requireAuthIdentity } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { calculateDrinkUnitPriceCents, calculateLineTotalCents } from "@/lib/pricing";
@@ -44,26 +44,35 @@ async function CartPageContent() {
     );
   }
 
-  const [{ data: rawItems }, { data: addons }, { data: promotions }] =
-    await Promise.all([
-      supabase
-        .from("cart_items")
-        .select(
-          "id, quantity, sugar_level, ice_level, addon_ids, product:products(id, name, price_cents), size:product_sizes(id, name, price_delta_cents)"
-        )
-        .eq("cart_id", cart.id)
-        .order("created_at", { ascending: true }),
-      supabase
-        .from("product_addons")
-        .select("id, name, price_cents")
-        .eq("business_id", business.id),
-      supabase
-        .from("promotions")
-        .select("id, title, code, discount_type, discount_value, min_order_cents")
-        .eq("business_id", business.id)
-        .eq("is_active", true)
-        .not("code", "is", null),
-    ]);
+  const [
+    { data: rawItems },
+    { data: addons },
+    { data: promotions },
+    { data: customerProfile },
+  ] = await Promise.all([
+    supabase
+      .from("cart_items")
+      .select(
+        "id, quantity, sugar_level, ice_level, addon_ids, product:products(id, name, price_cents), size:product_sizes(id, name, price_delta_cents)"
+      )
+      .eq("cart_id", cart.id)
+      .order("created_at", { ascending: true }),
+    supabase
+      .from("product_addons")
+      .select("id, name, price_cents")
+      .eq("business_id", business.id),
+    supabase
+      .from("promotions")
+      .select("id, title, code, discount_type, discount_value, min_order_cents")
+      .eq("business_id", business.id)
+      .eq("is_active", true)
+      .not("code", "is", null),
+    supabase
+      .from("profiles")
+      .select("location")
+      .eq("id", identity.id)
+      .maybeSingle(),
+  ]);
 
   if (!rawItems || rawItems.length === 0) {
     return (
@@ -127,11 +136,37 @@ async function CartPageContent() {
     }));
 
   return (
-    <CartClient
-      business={business}
-      items={hydratedItems}
-      promotions={activePromotions}
-    />
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border-warm bg-surface px-4 py-3 text-xs">
+        <span className="inline-flex items-center gap-2 text-muted">
+          <MapPin className="h-4 w-4 shrink-0 text-accent" />
+          {customerProfile?.location ? (
+            <span>
+              Your Location:{" "}
+              <strong className="text-foreground">{customerProfile.location}</strong>
+            </span>
+          ) : (
+            <span>
+              No location set yet — add your City / Barangay so{" "}
+              <strong className="text-foreground">{business.name}</strong> knows where
+              you are from.
+            </span>
+          )}
+        </span>
+        <Link
+          href="/profile"
+          className="font-semibold text-accent hover:underline"
+        >
+          {customerProfile?.location ? "Edit location" : "Set location →"}
+        </Link>
+      </div>
+
+      <CartClient
+        business={business}
+        items={hydratedItems}
+        promotions={activePromotions}
+      />
+    </div>
   );
 }
 

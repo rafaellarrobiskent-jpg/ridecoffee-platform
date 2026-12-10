@@ -123,6 +123,20 @@ export function RegisterForm({
         </div>
 
         <div className="space-y-1.5">
+          <label htmlFor="location" className="text-xs font-semibold text-foreground">
+            Location (City / Barangay / Area)
+          </label>
+          <Input
+            id="location"
+            name="location"
+            type="text"
+            maxLength={150}
+            required={role === "customer"}
+            placeholder="e.g., Cebu City, Lahug"
+          />
+        </div>
+
+        <div className="space-y-1.5">
           <label htmlFor="password" className="text-xs font-semibold text-foreground">
             Password
           </label>
