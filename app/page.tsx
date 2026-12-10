@@ -11,6 +11,7 @@ import {
   Timer,
 } from "lucide-react";
 import { GENERAL_CATEGORIES } from "@/lib/types/domain";
+import { getAuthIdentity } from "@/lib/auth/session";
 import { getMarketplaceData } from "@/lib/queries/marketplace";
 import { formatCurrencyCents, slugify } from "@/lib/validators/common";
 import { BusinessStatusBadge } from "@/components/ui/status-badge";
@@ -290,6 +291,54 @@ async function DiscoveryFeed({
   );
 }
 
+async function HeroActionButtons() {
+  const identity = await getAuthIdentity();
+
+  if (identity) {
+    return (
+      <div className="flex flex-wrap items-center gap-3 pt-1">
+        <Link
+          href="/shops"
+          className="inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-white shadow-sm hover:bg-accent-hover transition-colors"
+        >
+          Explore Coffee Shops
+          <ArrowRight className="h-4 w-4" />
+        </Link>
+        <Link
+          href="/business"
+          className="inline-flex h-11 items-center rounded-xl border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white hover:bg-white/15 transition-colors"
+        >
+          Sign up as Business Owner
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-wrap items-center gap-3 pt-1">
+      <Link
+        href="/shops"
+        className="inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-white shadow-sm hover:bg-accent-hover transition-colors"
+      >
+        Explore Coffee Shops
+        <ArrowRight className="h-4 w-4" />
+      </Link>
+      <Link
+        href="/register/customer"
+        className="inline-flex h-11 items-center rounded-xl border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white hover:bg-white/15 transition-colors"
+      >
+        Sign up as Customer
+      </Link>
+      <Link
+        href="/register/owner"
+        className="inline-flex h-11 items-center rounded-xl px-4 text-sm font-medium text-[#F7EADF] hover:bg-white/10 transition-colors"
+      >
+        Sign up as Business Owner
+      </Link>
+    </div>
+  );
+}
+
 export default function HomePage(props: {
   searchParams: Promise<{ q?: string; category?: string }>;
 }) {
@@ -314,27 +363,21 @@ export default function HomePage(props: {
               in-shop events.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Link
-                href="/shops"
-                className="inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-white shadow-sm hover:bg-accent-hover transition-colors"
-              >
-                Explore Coffee Shops
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/register/customer"
-                className="inline-flex h-11 items-center rounded-xl border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white hover:bg-white/15 transition-colors"
-              >
-                Sign up as Customer
-              </Link>
-              <Link
-                href="/register/owner"
-                className="inline-flex h-11 items-center rounded-xl px-4 text-sm font-medium text-[#F7EADF] hover:bg-white/10 transition-colors"
-              >
-                Sign up as Business Owner
-              </Link>
-            </div>
+            <Suspense
+              fallback={
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <Link
+                    href="/shops"
+                    className="inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-white shadow-sm"
+                  >
+                    Explore Coffee Shops
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              }
+            >
+              <HeroActionButtons />
+            </Suspense>
           </div>
 
           <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-1">

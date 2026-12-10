@@ -47,12 +47,14 @@ export function StorefrontProductCard({
   shopName,
   shopSlug,
   shopAcceptsOrders,
+  isOwnShop = false,
   isAuthenticated,
 }: {
   product: StorefrontProduct;
   shopName: string;
   shopSlug: string;
   shopAcceptsOrders: boolean;
+  isOwnShop?: boolean;
   isAuthenticated: boolean;
 }) {
   const router = useRouter();
@@ -146,7 +148,7 @@ export function StorefrontProductCard({
     });
   }
 
-  const canOrder = shopAcceptsOrders && product.is_available;
+  const canOrder = shopAcceptsOrders && product.is_available && !isOwnShop;
 
   return (
     <>
@@ -212,6 +214,8 @@ export function StorefrontProductCard({
                   <Check className="h-4 w-4 text-matcha" />
                   Added to Pickup Cart
                 </>
+              ) : isOwnShop ? (
+                "Your Own Shop"
               ) : !shopAcceptsOrders ? (
                 "Shop Currently Paused"
               ) : !product.is_available ? (

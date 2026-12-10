@@ -192,6 +192,7 @@ async function ShopStorefrontContent({
   >;
 
   const shopAcceptsOrders = business.status === "active";
+  const isOwnShop = Boolean(identity && business.owner_id === identity.id);
 
   return (
     <div className="space-y-10">
@@ -260,6 +261,21 @@ async function ShopStorefrontContent({
             <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
               {business.description}
             </p>
+          ) : null}
+
+          {isOwnShop ? (
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-accent/30 bg-accent-soft/60 px-4 py-3 text-sm text-foreground">
+              <span>
+                You own this coffee shop. Business owners cannot place customer orders
+                from their own store.
+              </span>
+              <Link
+                href={`/business/${business.id}/overview`}
+                className="font-semibold text-accent hover:underline"
+              >
+                Manage in Business Hub →
+              </Link>
+            </div>
           ) : null}
 
           {!shopAcceptsOrders ? (
@@ -421,6 +437,7 @@ async function ShopStorefrontContent({
                       shopName={business.name}
                       shopSlug={business.slug}
                       shopAcceptsOrders={shopAcceptsOrders}
+                      isOwnShop={isOwnShop}
                       isAuthenticated={Boolean(identity)}
                     />
                   ))}

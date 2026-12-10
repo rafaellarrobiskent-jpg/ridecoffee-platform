@@ -36,12 +36,19 @@ export async function addToCartAction(input: z.input<typeof addToCartSchema>): P
 
   const { data: business } = await supabase
     .from("businesses")
-    .select("id, status, name")
+    .select("id, owner_id, status, name")
     .eq("id", parsed.data.businessId)
     .maybeSingle();
 
   if (!business || business.status !== "active") {
     return { ok: false, error: "This coffee shop is not currently accepting orders." };
+  }
+
+  if (business.owner_id === user.id) {
+    return {
+      ok: false,
+      error: "You cannot place customer orders from your own coffee shop.",
+    };
   }
 
   // Ensure cart row exists
@@ -210,6 +217,18 @@ export async function placePickupOrderAction(
   const { data: userData } = await supabase.auth.getUser();
   if (!userData.user) {
     redirect("/login?next=/cart");
+  }
+
+  const { data: bizOwnerCheck } = await supabase
+    .from("businesses")
+    .select("owner_id")
+    .eq("id", businessId)
+    .maybeSingle();
+
+  if (bizOwnerCheck?.owner_id === userData.user.id) {
+    return {
+      error: "You cannot place customer orders from your own coffee shop.",
+    };
   }
 
   const { data, error } = await supabase.rpc("create_pickup_order", {
