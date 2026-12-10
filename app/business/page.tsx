@@ -174,7 +174,7 @@ export default function BusinessHubPage() {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-8 space-y-1.5">
         <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-          RideCoffee for Shops
+          Kafélia for Shops
         </p>
         <h1 className="font-display text-3xl font-bold text-foreground">
           Business Hub

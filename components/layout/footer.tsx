@@ -1,20 +1,22 @@
 import Link from "next/link";
-import { Coffee } from "lucide-react";
 
 export function Footer() {
   return (
     <footer className="mt-16 border-t border-border-warm bg-surface/80">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
         <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-white">
-            <Coffee className="h-5 w-5" />
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/kafelia-logo.png"
+            alt="Kafélia"
+            className="h-10 w-auto rounded-xl object-contain shadow-sm"
+          />
           <div>
             <p className="font-display text-base font-semibold text-foreground">
-              RideCoffee
+              Kafélia
             </p>
             <p className="text-xs text-muted">
-              Pickup-only specialty coffee marketplace • Cash on Pickup
+              Specialty coffee &amp; food marketplace • COD &amp; Store Pickup
             </p>
           </div>
         </div>

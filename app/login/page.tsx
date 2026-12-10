@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { Coffee } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { LoginForm } from "@/components/auth/login-form";
 import { sanitizeRedirectPath } from "@/lib/validators/common";
@@ -17,21 +16,24 @@ async function LoginCard({
     <Card className="mx-auto w-full max-w-md">
       <CardContent className="space-y-6 p-6 sm:p-8">
         <div className="space-y-2 text-center">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-soft text-accent">
-            <Coffee className="h-5 w-5" />
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/kafelia-icon.png"
+            alt="Kafélia"
+            className="mx-auto h-12 w-12 rounded-2xl object-contain shadow-sm"
+          />
           <h1 className="font-display text-2xl font-bold text-foreground">
             Welcome back
           </h1>
           <p className="text-sm text-muted">
-            Sign in to order pickup coffee, collect borders, or manage your shop.
+            Sign in to order coffee &amp; food, collect borders, or manage your shop.
           </p>
         </div>
 
         <LoginForm nextPath={nextPath} />
 
         <div className="space-y-1.5 text-center text-xs text-muted">
-          <p>New to RideCoffee?</p>
+          <p>New to Kafélia?</p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/register/customer"

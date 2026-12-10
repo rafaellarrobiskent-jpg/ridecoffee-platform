@@ -62,7 +62,7 @@ async function RegisterHub({
     <div className="mx-auto w-full max-w-3xl space-y-8">
       <div className="space-y-2 text-center">
         <h1 className="font-display text-3xl font-bold text-foreground">
-          Join RideCoffee
+          Join Kafélia
         </h1>
         <p className="text-sm text-muted">
           Choose how you want to sign up — both support Google Sign-In or Email &amp;

@@ -197,12 +197,12 @@ async function DiscoveryFeed({
             title={
               q || category
                 ? "No coffee shops match your current search"
-                : "No coffee shops have opened on RideCoffee yet"
+                : "No coffee shops have opened on Kafélia yet"
             }
             description={
               q || category
                 ? "Try clearing your search or exploring all coffee categories."
-                : "RideCoffee starts with real local cafes — zero fake or demo storefronts. Own a coffee shop? Register your storefront in minutes and start taking pickup orders."
+                : "Kafélia starts with real local cafes — zero fake or demo storefronts. Own a coffee shop? Register your storefront in minutes and start taking orders."
             }
             action={
               <div className="flex flex-wrap items-center justify-center gap-3">
@@ -397,7 +397,7 @@ export default function HomePage(props: {
                 Collectible Profile Borders
               </div>
               <p className="mt-1 text-xs leading-relaxed text-[#E6DACE]">
-                Start with the RideCoffee Starter Border on signup and earn permanent
+                Start with the Kafélia Starter Border on signup and earn permanent
                 event-exclusive frames from local cafes.
               </p>
             </div>

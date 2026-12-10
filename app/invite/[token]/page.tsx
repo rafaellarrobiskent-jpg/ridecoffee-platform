@@ -34,7 +34,7 @@ async function InviteBody({
         ) : (
           <div className="space-y-3">
             <p className="text-xs text-muted">
-              Sign in or create a RideCoffee account to accept this invitation.
+              Sign in or create a Kafélia account to accept this invitation.
             </p>
             <div className="flex flex-wrap gap-2">
               <Link

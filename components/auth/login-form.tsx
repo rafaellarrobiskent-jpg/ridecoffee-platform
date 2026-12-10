@@ -71,7 +71,7 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
         ) : null}
 
         <Button type="submit" disabled={pending} className="w-full" size="lg">
-          {pending ? "Signing in..." : "Sign in to RideCoffee"}
+          {pending ? "Signing in..." : "Sign in to Kafélia"}
         </Button>
       </form>
 

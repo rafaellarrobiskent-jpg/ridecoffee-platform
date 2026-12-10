@@ -358,7 +358,7 @@ export function SettingsManager({
                     name="toEmail"
                     type="email"
                     required
-                    placeholder="Recipient RideCoffee email"
+                    placeholder="Recipient Kafélia email"
                   />
                   {transferState.error ? (
                     <p className="text-xs text-danger">{transferState.error}</p>

@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { Coffee, ShoppingBag, Store, Sparkles, UserCheck } from "lucide-react";
+import { ShoppingBag, Store, Sparkles, UserCheck } from "lucide-react";
 import { isSupabaseConfigured } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
 import { AvatarWithBorder, type BorderVisualStyle } from "@/components/ui/avatar-with-border";
@@ -20,7 +20,7 @@ async function NavAuthSection() {
           href="/register"
           className="whitespace-nowrap rounded-xl bg-accent px-3 py-2 text-xs font-medium text-white shadow-sm hover:bg-accent-hover transition-colors sm:px-4 sm:text-sm"
         >
-          Join <span className="hidden sm:inline">RideCoffee</span>
+          Join <span className="hidden sm:inline">Kafélia</span>
         </Link>
       </div>
     );
@@ -43,7 +43,7 @@ async function NavAuthSection() {
           href="/register"
           className="whitespace-nowrap rounded-xl bg-accent px-3 py-2 text-xs font-medium text-white shadow-sm hover:bg-accent-hover transition-colors sm:px-4 sm:text-sm"
         >
-          Join <span className="hidden sm:inline">RideCoffee</span>
+          Join <span className="hidden sm:inline">Kafélia</span>
         </Link>
       </div>
     );
@@ -123,17 +123,12 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-6">
           <Link href="/" className="flex min-w-0 items-center gap-2.5 group">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-foreground text-background shadow-sm transition-transform group-hover:scale-105 sm:h-10 sm:w-10">
-              <Coffee className="h-5 w-5 text-accent-soft" />
-            </span>
-            <div className="min-w-0 leading-tight">
-              <span className="font-display text-base font-bold tracking-tight text-foreground sm:text-lg">
-                RideCoffee
-              </span>
-              <span className="hidden sm:block text-[10px] font-medium uppercase tracking-widest text-muted">
-                Pickup Marketplace
-              </span>
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/kafelia-logo.png"
+              alt="Kafélia"
+              className="h-9 w-auto rounded-xl object-contain shadow-sm transition-transform group-hover:scale-[1.02] sm:h-10"
+            />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-1 text-sm font-medium text-muted">

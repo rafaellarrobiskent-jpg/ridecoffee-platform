@@ -76,7 +76,7 @@ export function RegisterForm({
           <span>
             <strong className="text-foreground">Customer sign up:</strong> Browse
             coffee shops, customize pickup drinks, earn event rewards, and receive the
-            RideCoffee Starter Border.
+            Kafélia Starter Border.
           </span>
         )}
       </div>

@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How RideCoffee collects, uses, and protects account, order, and coffee shop information.",
+    "How Kafélia collects, uses, and protects account, order, and coffee shop information.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -16,7 +16,7 @@ export default function PrivacyPolicyPage() {
           Privacy Policy
         </h1>
         <p className="text-sm text-muted">
-          Effective Date: December 9, 2026 • RideCoffee Platform
+          Effective Date: December 9, 2026 • Kafélia Platform
         </p>
       </div>
 
@@ -27,7 +27,7 @@ export default function PrivacyPolicyPage() {
               1. Information We Collect
             </h2>
             <p className="text-muted">
-              When you register or sign in to RideCoffee using email and password or
+              When you register or sign in to Kafélia using email and password or
               Google Sign-In, we store your name, email address, and optional profile
               avatar so you can browse coffee shops, place pickup orders, manage shop
               storefronts, and equip earned profile borders.
@@ -59,7 +59,7 @@ export default function PrivacyPolicyPage() {
               3. Data Security &amp; Multi-Business Isolation
             </h2>
             <p className="text-muted">
-              RideCoffee uses Supabase Authentication and PostgreSQL Row Level Security
+              Kafélia uses Supabase Authentication and PostgreSQL Row Level Security
               (RLS). Customers can only access their own orders and profiles, while
               business owners and authorized staff can only access workspaces belonging
               to businesses where they hold valid membership.
@@ -71,7 +71,7 @@ export default function PrivacyPolicyPage() {
               4. Payments &amp; Pickup Scope
             </h2>
             <p className="text-muted">
-              RideCoffee currently operates as a pickup-only platform using Cash on
+              Kafélia currently operates as a pickup-only platform using Cash on
               Pickup at the coffee shop counter. We do not collect or store payment
               card numbers or delivery home addresses.
             </p>

@@ -4,6 +4,7 @@ import { LogOut, MapPin, Store, Sparkles } from "lucide-react";
 import { requireVerifiedUser } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { logoutAction } from "@/lib/actions/auth";
+import { STARTER_BORDER_SLUG } from "@/lib/types/domain";
 import { Card, CardContent } from "@/components/ui/card";
 import { AvatarWithBorder, type BorderVisualStyle } from "@/components/ui/avatar-with-border";
 import { ProfileForm } from "@/components/profile/profile-form";
@@ -44,10 +45,14 @@ async function ProfileContent() {
       if (!b) return null;
       const cssConfig: BorderVisualStyle | null =
         (b.css_config as BorderVisualStyle | null) ?? null;
+      const slug = String(b.slug);
       return {
         borderId: String(b.id),
-        slug: String(b.slug),
-        name: String(b.name),
+        slug,
+        name:
+          slug === STARTER_BORDER_SLUG
+            ? "Kafélia Starter Border"
+            : String(b.name),
         description: String(b.description ?? ""),
         cssConfig,
         sourceType: String(ub.source_type),
@@ -81,7 +86,11 @@ async function ProfileContent() {
               </p>
               <p className="text-xs font-medium text-accent">
                 {equippedBorder
-                  ? `Active Border: ${equippedBorder.name}`
+                  ? `Active Border: ${
+                      equippedBorder.slug === STARTER_BORDER_SLUG
+                        ? "Kafélia Starter Border"
+                        : equippedBorder.name
+                    }`
                   : "No border equipped"}
               </p>
             </div>

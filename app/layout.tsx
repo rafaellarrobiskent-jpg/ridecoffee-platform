@@ -20,12 +20,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  applicationName: "Kafélia",
   title: {
-    default: "RideCoffee — Local Coffee Shops, Pickup Ordering & Rewards",
-    template: "%s | RideCoffee",
+    default: "Kafélia — Local Coffee Shops, Ordering & Rewards",
+    template: "%s | Kafélia",
   },
   description:
-    "Discover independent coffee shops, customize specialty drinks for pickup, collect profile borders, and manage your own coffee storefront.",
+    "Discover independent coffee shops, customize specialty drinks and food, collect profile borders, and manage your own coffee storefront on Kafélia.",
+  manifest: "/manifest.webmanifest",
 };
 
 export default function RootLayout({

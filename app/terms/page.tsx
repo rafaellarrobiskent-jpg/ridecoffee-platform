@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "Terms governing customer pickup orders and independent coffee shop operations on RideCoffee.",
+    "Terms governing customer pickup orders and independent coffee shop operations on Kafélia.",
 };
 
 export default function TermsOfServicePage() {
@@ -16,7 +16,7 @@ export default function TermsOfServicePage() {
           Terms of Service
         </h1>
         <p className="text-sm text-muted">
-          Effective Date: December 9, 2026 • RideCoffee Platform
+          Effective Date: December 9, 2026 • Kafélia Platform
         </p>
       </div>
 
@@ -27,7 +27,7 @@ export default function TermsOfServicePage() {
               1. Platform Overview
             </h2>
             <p className="text-muted">
-              RideCoffee provides a shared ordering and storefront management platform
+              Kafélia provides a shared ordering and storefront management platform
               connecting customers with independent coffee shops. Each registered
               coffee shop operates independently and is responsible for its own menu,
               pricing, ingredients, preparation, and counter pickup service.
@@ -39,7 +39,7 @@ export default function TermsOfServicePage() {
               2. Pickup-Only Orders &amp; Cash on Pickup
             </h2>
             <p className="text-muted">
-              All orders placed through RideCoffee are for counter pickup at the
+              All orders placed through Kafélia are for counter pickup at the
               selected coffee shop and are settled via Cash on Pickup unless otherwise
               supported in a future update. Each order belongs to a single coffee shop.
             </p>
@@ -72,7 +72,7 @@ export default function TermsOfServicePage() {
               5. Privacy
             </h2>
             <p className="text-muted">
-              Your use of RideCoffee is also subject to our{" "}
+              Your use of Kafélia is also subject to our{" "}
               <Link href="/privacy" className="font-medium text-accent hover:underline">
                 Privacy Policy
               </Link>
