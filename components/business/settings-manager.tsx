@@ -32,6 +32,8 @@ export function SettingsManager({
     address: string;
     phone: string;
     contact_email: string;
+    logo_url?: string | null;
+    cover_image_url?: string | null;
     status: BusinessStatus;
     operating_hours: Record<string, { open?: string; close?: string; closed?: boolean }>;
   };
@@ -80,7 +82,13 @@ export function SettingsManager({
             Storefront Profile, Media &amp; Hours
           </h2>
 
-          <form action={settingsAction} className="space-y-4">
+          <form
+            action={async (formData) => {
+              await settingsAction(formData);
+              router.refresh();
+            }}
+            className="space-y-4"
+          >
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1">
                 <label className="text-xs font-semibold">Shop name *</label>
@@ -138,9 +146,24 @@ export function SettingsManager({
               />
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-1">
-                <label className="text-xs font-semibold">Business logo</label>
+            <div
+              id="shop-media"
+              className="grid gap-4 rounded-2xl border border-border-warm bg-background p-4 sm:grid-cols-2"
+            >
+              <div className="space-y-2">
+                <label className="text-xs font-semibold text-foreground">
+                  Business Logo (Shop Avatar)
+                </label>
+                {business.logo_url ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={business.logo_url}
+                    alt={`${business.name} logo`}
+                    className="h-16 w-16 rounded-2xl border border-border-warm object-cover"
+                  />
+                ) : (
+                  <p className="text-[11px] text-muted">No logo uploaded yet.</p>
+                )}
                 <input
                   name="logo"
                   type="file"
@@ -149,8 +172,20 @@ export function SettingsManager({
                   className="block w-full text-xs text-muted file:mr-3 file:rounded-xl file:border-0 file:bg-accent-soft file:px-3 file:py-2 file:text-xs file:font-semibold file:text-accent"
                 />
               </div>
-              <div className="space-y-1">
-                <label className="text-xs font-semibold">Storefront banner</label>
+              <div className="space-y-2">
+                <label className="text-xs font-semibold text-foreground">
+                  Storefront Cover Photo (Banner)
+                </label>
+                {business.cover_image_url ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={business.cover_image_url}
+                    alt={`${business.name} cover`}
+                    className="h-16 w-full rounded-xl border border-border-warm object-cover"
+                  />
+                ) : (
+                  <p className="text-[11px] text-muted">No cover photo uploaded yet.</p>
+                )}
                 <input
                   name="cover"
                   type="file"

@@ -104,7 +104,7 @@ export function OrdersManager({
                   <span className="rounded-full border border-border-warm bg-background px-2.5 py-0.5 text-[11px] font-medium text-muted">
                     {order.payment_status === "paid"
                       ? "Cash Paid"
-                      : "Cash on Pickup"}
+                      : "COD / Store Pickup"}
                   </span>
                 </div>
                 <p className="text-xs text-muted">

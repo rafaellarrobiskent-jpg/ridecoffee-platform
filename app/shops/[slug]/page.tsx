@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   AlertTriangle,
+  Camera,
   Clock,
   Coffee,
   MapPin,
@@ -211,7 +212,16 @@ async function ShopStorefrontContent({
               <Coffee className="h-16 w-16" />
             </div>
           )}
-          <div className="absolute right-4 top-4">
+          <div className="absolute right-4 top-4 flex items-center gap-2">
+            {isOwnShop ? (
+              <Link
+                href={`/business/${business.id}/settings#shop-media`}
+                className="inline-flex items-center gap-1.5 rounded-full bg-foreground/85 px-3.5 py-1.5 text-xs font-semibold text-background shadow-md backdrop-blur-xs hover:bg-foreground transition-colors"
+              >
+                <Camera className="h-3.5 w-3.5" />
+                Edit Shop Photo &amp; Logo
+              </Link>
+            ) : null}
             <BusinessStatusBadge status={business.status as BusinessStatus} />
           </div>
         </div>

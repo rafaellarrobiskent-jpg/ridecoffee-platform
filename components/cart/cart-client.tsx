@@ -198,12 +198,12 @@ export function CartClient({
             <div className="rounded-2xl border border-matcha/30 bg-matcha-soft/60 p-3.5 text-xs leading-relaxed text-foreground">
               <div className="flex items-center gap-2 font-semibold text-matcha">
                 <Banknote className="h-4 w-4" />
-                Pickup-Only • Cash on Pickup
+                Cash on Delivery (COD) or Store Pickup
               </div>
               <p className="mt-1 text-muted">
-                Collect your order directly at <strong>{business.name}</strong>
-                {business.address ? ` (${business.address})` : ""} and pay cash at the
-                counter.
+                Pay cash upon delivery (COD) or pick up your order directly at{" "}
+                <strong>{business.name}</strong>
+                {business.address ? ` (${business.address})` : ""}.
               </p>
             </div>
 

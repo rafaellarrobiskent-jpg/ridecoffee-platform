@@ -72,9 +72,9 @@ async function OrderDetailContent({
         <div className="flex items-center gap-3 rounded-2xl border border-matcha/30 bg-matcha-soft p-4 text-sm text-foreground">
           <CheckCircle2 className="h-5 w-5 shrink-0 text-matcha" />
           <span>
-            Order <strong>{order.order_number}</strong> placed! Wait for the cafe to
-            mark your drinks <strong>Ready for Pickup</strong>, then pay cash at the
-            counter.
+            Order <strong>{order.order_number}</strong> placed! Wait for the shop to
+            prepare your order — pay via <strong>Cash on Delivery (COD)</strong> or{" "}
+            <strong>Store Pickup</strong> if you prefer to collect it at the shop.
           </span>
         </div>
       ) : null}
@@ -115,7 +115,7 @@ async function OrderDetailContent({
           {/* Items */}
           <div className="space-y-3">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">
-              Ordered Drinks
+              Ordered Items
             </h2>
             <div className="divide-y divide-border-warm rounded-2xl border border-border-warm bg-background">
               {(items ?? []).map((item) => {
@@ -182,7 +182,9 @@ async function OrderDetailContent({
               <div className="rounded-xl border border-border-warm bg-background p-4 space-y-2 text-xs">
                 <div className="flex justify-between text-muted">
                   <span>Payment method</span>
-                  <span className="font-medium text-foreground">Cash on Pickup</span>
+                  <span className="font-medium text-foreground">
+                    Cash on Delivery (COD) / Store Pickup
+                  </span>
                 </div>
                 <div className="flex justify-between text-muted">
                   <span>Payment status</span>
